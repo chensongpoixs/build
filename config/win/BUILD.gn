@@ -547,7 +547,7 @@ config("release_crt") {
       ldflags = [ "/DEFAULTLIB:msvcprt.lib" ]
     }
   } else {
-    cflags = [ "/MT" ]
+    cflags = [ "/MD" ]
 
     # /MT specifies libcmt.lib as the CRT library, which is the static+release
     # version. Rust needs to agree, so we tell it to use the static+release CRT
@@ -593,7 +593,7 @@ config("dynamic_crt") {
 config("static_crt") {
   if (is_debug) {
     # This pulls in the static debug CRT and defines _DEBUG
-    cflags = [ "/MTd" ]
+    cflags = [ "/MDd" ]
 
     # /MTd specifies libcmtd.lib as the CRT library. Rust needs to agree, so we
     # specify it explicitly. We tell Rust that we're using the static CRT but
@@ -609,7 +609,7 @@ config("static_crt") {
       ldflags = [ "/DEFAULTLIB:libcpmtd.lib" ]
     }
   } else {
-    cflags = [ "/MT" ]
+    cflags = [ "/MD" ]
 
     # /MT specifies libcmt.lib as the CRT library, which is the static+release
     # version. Rust needs to agree, so we tell it to use the static+release CRT

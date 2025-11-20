@@ -140,7 +140,7 @@ class WinTool(object):
     # Read output one line at a time as it shows up to avoid OOM failures when
     # GBs of output is produced.
     for line in link.stdout:
-      line = line.decode('utf8')
+      line = line.decode( 'utf-8'  )
       if (not line.startswith('   Creating library ')
           and not line.startswith('Generating code')
           and not line.startswith('Finished generating code')):
@@ -159,7 +159,7 @@ class WinTool(object):
     popen = subprocess.Popen(args, shell=sys.platform == 'win32', env=env,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     out, _ = popen.communicate()
-    for line in out.decode('utf8').splitlines():
+    for line in out.decode(  'utf-8'  ).splitlines():
       if not line.startswith(' Assembling: '):
         print(line)
     return popen.returncode
